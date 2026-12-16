@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Empêche Google d'indexer vos pages secrètes -->
   <meta name="robots" content="noindex, nofollow">
   <title>Dossier Clos — Enquête Résolue</title>
   <style>
@@ -54,6 +53,11 @@
       border-radius: 4px;
       display: block;
       margin: 0 auto;
+      cursor: zoom-in;
+      transition: opacity 0.2s ease;
+    }
+    .indice-visuel img:hover {
+      opacity: 0.9;
     }
     .legende {
       font-size: 0.85em;
@@ -61,6 +65,10 @@
       margin-top: 8px;
       margin-bottom: 0;
       font-style: italic;
+    }
+    .texte-intermediaire {
+      margin: 20px 0;
+      line-height: 1.6;
     }
     .conclusion-encadre {
       margin-top: 25px;
@@ -70,6 +78,36 @@
       border-radius: 0 4px 4px 0;
       font-weight: bold;
       color: #f0d78c;
+    }
+
+    /* --- VISIONNEUSE PLEIN ÉCRAN (ZOOM) --- */
+    #lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    #lightbox img {
+      max-width: 95vw;
+      max-height: 92vh;
+      border-radius: 6px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.9);
+      object-fit: contain;
+    }
+    #lightbox-fermer {
+      position: fixed;
+      top: 15px;
+      right: 25px;
+      color: #d4af37;
+      font-size: 32px;
+      font-weight: bold;
+      cursor: pointer;
+      user-select: none;
     }
   </style>
 </head>
@@ -81,20 +119,56 @@
   <div class="indice">
     <p>Félicitations détective. Vous avez rassemblé toutes les pièces du puzzle et percé le mystère à jour.</p>
     
-    <!-- BLOC IMAGE INTÉGRÉ DANS LE CADRE -->
+    <!-- PREMIÈRE IMAGE (cliquable pour zoomer) -->
     <div class="indice-visuel">
-      <!-- Remplacez "photo-finale.jpg" par le nom de votre image finale (ou supprimez ce bloc .indice-visuel si vous n'en voulez pas) -->
-      <img src="photo-finale.jpg" alt="Révélation finale">
-      <p class="legende">Dossier classé — Preuve finale</p>
+      <img src="photo-finale-1.jpg" alt="Preuve finale 1">
+      <p class="legende">Preuve n°1 — Cliquez pour agrandir</p>
     </div>
 
-    <p>Votre texte d'épilogue ou la révélation complète de l'histoire ici...</p>
+    <!-- ZONE DE TEXTE ENTRE LES 2 IMAGES -->
+    <div class="texte-intermediaire">
+      <p>Votre texte d'explication ou de transition entre les deux images ici...</p>
+    </div>
+
+    <!-- DEUXIÈME IMAGE (cliquable pour zoomer) -->
+    <div class="indice-visuel">
+      <img src="photo-finale-2.jpg" alt="Preuve finale 2">
+      <p class="legende">Preuve n°2 — Cliquez pour agrandir</p>
+    </div>
+
+    <p>Votre texte d'épilogue ou conclusion complémentaire ici...</p>
 
     <div class="conclusion-encadre">
-      Prochaine étape : rendez-vous au salon pour le débriefing (ou votre message final personnalisé).
+      Prochaine étape : votre message final personnalisé.
     </div>
   </div>
 </div>
+
+<!-- VISIONNEUSE PLEIN ÉCRAN (cachée par défaut) -->
+<div id="lightbox" onclick="fermerZoom()">
+  <span id="lightbox-fermer">&times;</span>
+  <img id="lightbox-img" src="" alt="Agrandissement">
+</div>
+
+<script>
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+
+  document.querySelectorAll('.indice-visuel img').forEach(img => {
+    img.addEventListener('click', () => {
+      lightboxImg.src = img.src;
+      lightbox.style.display = 'flex';
+    });
+  });
+
+  function fermerZoom() {
+    lightbox.style.display = 'none';
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') fermerZoom();
+  });
+</script>
 
 </body>
 </html>
