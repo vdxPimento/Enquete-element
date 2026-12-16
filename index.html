@@ -17,18 +17,55 @@
       min-height: 100vh;
       margin: 0;
       padding: 20px;
+      box-sizing: border-box;
     }
     .container {
       max-width: 600px;
+      width: 100%;
       background: #1e1e1e;
       padding: 30px;
       border-radius: 8px;
       box-shadow: 0 4px 20px rgba(0,0,0,0.6);
       border: 1px solid #333;
+      box-sizing: border-box;
     }
-    h1 { color: #d4af37; margin-top: 0; }
-    .indice { line-height: 1.6; margin-bottom: 25px; }
-    form { display: flex; gap: 10px; }
+    h1 { 
+      color: #d4af37; 
+      margin-top: 0; 
+      margin-bottom: 20px;
+    }
+    .indice { 
+      line-height: 1.6; 
+      margin-bottom: 25px; 
+    }
+    .indice-visuel {
+      margin: 20px 0;
+      text-align: center;
+      background: #161616;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #2e2e2e;
+    }
+    .indice-visuel img {
+      max-width: 100%;
+      max-height: 400px;
+      width: auto;
+      height: auto;
+      border-radius: 4px;
+      display: block;
+      margin: 0 auto;
+    }
+    .legende {
+      font-size: 0.85em;
+      color: #999;
+      margin-top: 8px;
+      margin-bottom: 0;
+      font-style: italic;
+    }
+    form { 
+      display: flex; 
+      gap: 10px; 
+    }
     input[type="text"] {
       flex: 1;
       padding: 12px;
@@ -48,12 +85,19 @@
       cursor: pointer;
       font-size: 16px;
     }
-    button:hover { background: #e5c158; }
+    button:hover { 
+      background: #e5c158; 
+    }
     #erreur {
       color: #ff6b6b;
       margin-top: 15px;
       display: none;
       font-weight: bold;
+    }
+    /* Adaptation mobile pour le formulaire */
+    @media (max-width: 480px) {
+      form { flex-direction: column; }
+      button { width: 100%; }
     }
   </style>
 </head>
@@ -61,9 +105,19 @@
 
 <div class="container">
   <h1>Indice #01</h1>
+  
   <div class="indice">
-    <p>Bienvenue détective. Le témoin a laissé ce message avant de disparaître :</p>
-    <p><em>« Tout a commencé là où la famille s'est réunie pour la dernière fois... »</em></p>
+    <p>Bienvenue détective. Voici la pièce à conviction retrouvée sur les lieux :</p>
+    
+    <!-- BLOC IMAGE INTÉGRÉ DANS LE CADRE DE L'INDICE -->
+    <div class="indice-visuel">
+      <!-- Remplacez "photo-indice.jpg" par le nom exact de votre fichier image uploadé sur GitHub -->
+      <img src="photo-indice.jpg" alt="Pièce à conviction">
+      <!-- Supprimez la ligne ci-dessous si vous ne voulez pas de légende sous la photo -->
+      <p class="legende">Pièce à conviction n°1 — Photographie prise sur place</p>
+    </div>
+
+    <p><em>« Observez attentivement les détails pour découvrir le mot de passe... »</em></p>
   </div>
 
   <form id="form-mdp">
@@ -90,7 +144,6 @@
 
     const cible = propre + '.html';
 
-    // Vérifie si la page existe avant de rediriger (évite de quitter la page en cas d'erreur)
     try {
       const check = await fetch(cible, { method: 'HEAD' });
       if (check.ok) {
@@ -99,7 +152,6 @@
         document.getElementById('erreur').style.display = 'block';
       }
     } catch (err) {
-      // Solution de repli si testé en local sans serveur
       window.location.href = cible;
     }
   });
