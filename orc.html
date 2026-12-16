@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Empêche Google d'indexer vos pages secrètes -->
   <meta name="robots" content="noindex, nofollow">
   <title>Dossier #01 — Enquête</title>
   <style>
@@ -54,6 +53,11 @@
       border-radius: 4px;
       display: block;
       margin: 0 auto;
+      cursor: zoom-in; /* Indique visuellement que l'image est cliquable */
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .indice-visuel img:hover {
+      opacity: 0.9;
     }
     .legende {
       font-size: 0.85em;
@@ -94,7 +98,37 @@
       display: none;
       font-weight: bold;
     }
-    /* Adaptation mobile pour le formulaire */
+
+    /* --- STYLES DE LA VISIONNEUSE PLEIN ÉCRAN (ZOOM) --- */
+    #lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    #lightbox img {
+      max-width: 95vw;
+      max-height: 92vh;
+      border-radius: 6px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.9);
+      object-fit: contain;
+    }
+    #lightbox-fermer {
+      position: fixed;
+      top: 15px;
+      right: 25px;
+      color: #d4af37;
+      font-size: 32px;
+      font-weight: bold;
+      cursor: pointer;
+      user-select: none;
+    }
+
     @media (max-width: 480px) {
       form { flex-direction: column; }
       button { width: 100%; }
@@ -104,17 +138,14 @@
 <body>
 
 <div class="container">
-  <h1>Orc</h1>
+  <h1>Indice #01</h1>
   
   <div class="indice">
     <p>Bienvenue détective. Voici la pièce à conviction retrouvée sur les lieux :</p>
     
-    <!-- BLOC IMAGE INTÉGRÉ DANS LE CADRE DE L'INDICE -->
     <div class="indice-visuel">
-      <!-- Remplacez "photo-indice.jpg" par le nom exact de votre fichier image uploadé sur GitHub -->
-      <img src="photo-indice.jpg" alt="Pièce à conviction">
-      <!-- Supprimez la ligne ci-dessous si vous ne voulez pas de légende sous la photo -->
-      <p class="legende">Pièce à conviction n°1 — Photographie prise sur place</p>
+      <img src="photo-indice.jpg" alt="Pièce à conviction" class="zoomable">
+      <p class="legende">Cliquez sur l'image pour l'agrandir</p>
     </div>
 
     <p><em>« Observez attentivement les détails pour découvrir le mot de passe... »</em></p>
@@ -127,12 +158,38 @@
   <p id="erreur">Mot de passe incorrect. Vérifiez vos indices.</p>
 </div>
 
+<!-- VISIONNEUSE PLEIN ÉCRAN (cachée par défaut) -->
+<div id="lightbox" onclick="fermerZoom()">
+  <span id="lightbox-fermer">&times;</span>
+  <img id="lightbox-img" src="" alt="Agrandissement">
+</div>
+
 <script>
+  // 1. GESTION DU ZOOM SUR LES IMAGES
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+
+  document.querySelectorAll('.indice-visuel img').forEach(img => {
+    img.addEventListener('click', () => {
+      lightboxImg.src = img.src;
+      lightbox.style.display = 'flex';
+    });
+  });
+
+  function fermerZoom() {
+    lightbox.style.display = 'none';
+  }
+
+  // Permet aussi de fermer le zoom avec la touche Échap
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') fermerZoom();
+  });
+
+  // 2. GESTION DU MOT DE PASSE
   document.getElementById('form-mdp').addEventListener('submit', async function(e) {
     e.preventDefault();
     const brut = document.getElementById('reponse').value;
     
-    // Normalisation : minuscules, sans accents, espaces -> tirets
     const propre = brut
       .trim()
       .toLowerCase()
